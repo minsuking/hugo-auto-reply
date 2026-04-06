@@ -1,16 +1,33 @@
-# instagram-auto-reply
+# Instagram Auto Reply
 
-Instagram 댓글 이벤트를 받아 자동 private reply를 보내는 개인용 MVP
+FastAPI 기반 인스타 댓글 자동화 서버입니다.
 
-## Stack
-- FastAPI
-- SQLite
-- Meta Instagram API
-- Cloudflare Tunnel
+## 기능
+- Instagram webhook 검증
+- 댓글 이벤트 수신
+- `1 / 2 / 3` 규칙 매칭
+- private reply 또는 public reply 전송
+- SQLite 기반 중복 처리 방지
 
-## Local Run
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+## 프로젝트 구조
+
+```text
+ig-auto-reply/
+├── app/
+│   ├── main.py
+│   ├── api/
+│   │   └── webhook.py
+│   ├── core/
+│   │   └── config.py
+│   ├── services/
+│   │   ├── instagram_service.py
+│   │   └── rule_engine.py
+│   ├── db/
+│   │   ├── models.py
+│   │   ├── session.py
+│   │   └── crud.py
+│   └── utils/
+│       └── logger.py
+├── .env
+├── requirements.txt
+└── README.md
